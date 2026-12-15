@@ -8,6 +8,12 @@
 
 _Pseudolocale_ is a small library for quickly pseudolocalizing strings. [Pseudolocalization](https://en.wikipedia.org/wiki/Pseudolocalization) is a method for testing the internationalization aspects of your application by replacing your strings with altered versions that maintains string readability while including the most problematic characteristics including text length and character length. It also makes hard coded strings and improperly concatenated strings easy to spot so that they can be properly localized. This library is idempotent eg. it always creates the same string.
 
+## Demo
+
+Try the [interactive demo](https://martincerny-awin.github.io/pseudolocale/) to
+pseudolocalize text and experiment with the library options in your browser.
+Text stays in your browser and is not sent to a server.
+
 ## Installation
 
 ```bash
@@ -195,6 +201,13 @@ To build javascript files for _pseudolocale_, run `npm i` to install dependencie
 ```bash
 npm run build
 ```
+
+### Running the demo
+
+Build the demo with `npm run build:demo` and serve the `dist` directory with a
+local HTTP server, for example `npx serve dist`. The CI workflow deploys it to
+GitHub Pages after validation on `main`; the repository's Pages source must be
+set to **GitHub Actions**.
 
 ### Running tests
 

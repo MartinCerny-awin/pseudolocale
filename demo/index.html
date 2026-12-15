@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pseudolocale playground</title>
+    <meta
+      name="description"
+      content="Try pseudolocalization and preview its options in your browser."
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">INTERNATIONALIZATION TOOLKIT</p>
+        <h1>Pseudolocale playground</h1>
+        <p>
+          Find localization issues before translating. Type some text and see
+          how it changes instantly.
+        </p>
+      </header>
+
+      <form id="playground" novalidate>
+        <div class="text-grid">
+          <div class="field">
+            <label for="source">Your text</label>
+            <textarea id="source" rows="6">Hello, %name%! Welcome to the app.</textarea>
+            <p class="hint">Tokens such as %name% are preserved.</p>
+          </div>
+          <div class="field">
+            <label for="result">Pseudolocalized text</label>
+            <textarea id="result" rows="6" readonly></textarea>
+            <p class="hint">Output updates as you type. Your text stays in your browser.</p>
+          </div>
+        </div>
+
+        <section class="options" aria-labelledby="options-title">
+          <div class="section-heading">
+            <h2 id="options-title">Options</h2>
+            <button type="reset">Reset defaults</button>
+          </div>
+          <div class="option-grid">
+            <div class="field">
+              <label for="prepend">Prepend</label>
+              <input id="prepend" value="[!!" />
+            </div>
+            <div class="field">
+              <label for="append">Append</label>
+              <input id="append" value="!!]" />
+            </div>
+            <div class="field">
+              <label for="delimiter">Token delimiter</label>
+              <input id="delimiter" value="%" />
+            </div>
+            <div class="field">
+              <label for="startDelimiter">Start delimiter <span>(optional)</span></label>
+              <input id="startDelimiter" placeholder="Uses token delimiter" />
+            </div>
+            <div class="field">
+              <label for="endDelimiter">End delimiter <span>(optional)</span></label>
+              <input id="endDelimiter" placeholder="Uses token delimiter" />
+            </div>
+            <div class="field">
+              <label for="extend">Extend by (%)</label>
+              <input id="extend" type="number" value="0" min="0" max="200" step="any" required />
+            </div>
+            <div class="field">
+              <label for="extendCharacter">Padding text</label>
+              <input id="extendCharacter" value=" " />
+            </div>
+            <div class="field">
+              <label for="override">Override character <span>(optional)</span></label>
+              <input id="override" placeholder="Normal character mapping" />
+            </div>
+          </div>
+          <label class="checkbox" for="rightToLeft">
+            <input id="rightToLeft" type="checkbox" />
+            Right-to-left pseudolocalization
+          </label>
+          <p id="error" class="error" role="alert"></p>
+        </section>
+      </form>
+
+      <footer>
+        <a href="https://github.com/MartinCerny-awin/pseudolocale">View on GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.npmjs.com/package/pseudolocale">npm package</a>
+      </footer>
+    </main>
+  </body>
+</html>
