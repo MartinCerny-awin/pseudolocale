@@ -14,7 +14,7 @@ export type Options = {
   rightToLeft?: boolean;
 };
 
-const defaultOptions = {
+export const defaultOptions = {
   prepend: '[!!',
   append: '!!]',
   delimiter: '%',

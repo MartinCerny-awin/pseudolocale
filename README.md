@@ -44,6 +44,21 @@ pseudolocale --string 'This is going to be pseudolocalized %token%.'
 # [!!Ţĥĩś ĩś ĝōĩńĝ ţō ƀē ƥśēũďōĺōćàĺĩźēď %token%.!!]
 ```
 
+To find the original text in your source code, pass a copied label to
+`pseudolocale-decode` or pipe it through standard input:
+
+```bash
+pseudolocale-decode '[!!Ĥēĺĺō %name%!!]'
+# Hello %name%
+pseudolocale --string 'Save changes' | pseudolocale-decode
+# Save changes
+```
+
+The decoder reverses the default character mapping and removes one matching
+pair of default markers. It preserves `%tokens%` and padding. Use it as a
+search aid: original accented letters can be ambiguous, and it cannot undo
+RTL mode or text replaced with `--override`.
+
 example.json
 
 ```json
