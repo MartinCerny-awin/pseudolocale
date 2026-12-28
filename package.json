@@ -12,7 +12,8 @@
     "url": "https://github.com/MartinCerny-awin/pseudolocale"
   },
   "bin": {
-    "pseudolocale": "./dist/cli.mjs"
+    "pseudolocale": "./dist/cli.mjs",
+    "pseudolocale-decode": "./dist/decode-cli.mjs"
   },
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
